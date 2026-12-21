@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>කැටලොග් – WhatsApp Catalog</title>
+<style>
+:root{--bg:#f6f8f5;--card:#fff;--tx:#14221a;--mu:#5d6f63;--br:#dfe7e0;--pr:#128c4a;--prt:#fff;--ac:#e8f5ec;--rd:#c0392b}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1712;--card:#18231c;--tx:#e8f1ea;--mu:#9bb0a1;--br:#2a3a2f;--pr:#2fb36d;--prt:#06120b;--ac:#1d3226;--rd:#ff7a6b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Sinhala",system-ui,sans-serif;line-height:1.55}
+.w{max-width:600px;margin:0 auto;padding:12px 16px 110px}
+.tb{display:flex;justify-content:flex-end;gap:8px}.tb button{border:1px solid var(--br);background:var(--card);color:var(--pr);border-radius:99px;padding:4px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+h1{font-size:22px;margin:6px 0 4px}h2{font-size:17px;margin:0 0 10px}p{margin:0 0 10px;color:var(--mu)}
+.c{background:var(--card);border:1px solid var(--br);border-radius:16px;padding:16px;margin:14px 0}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input,textarea{width:100%;padding:11px 12px;border:1px solid var(--br);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;font-size:16px}
+textarea{resize:vertical;min-height:64px}
+.b{display:inline-block;background:var(--pr);color:var(--prt);border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;margin-top:12px;text-align:center}
+.b.g{background:var(--ac);color:var(--pr)}.b.d{background:transparent;color:var(--rd);border:1px solid var(--br)}.b.s{padding:7px 12px;margin:0;font-size:14px}.b.w100{display:block;width:100%}
+.b.go{background:var(--card);color:var(--tx);border:1px solid var(--br)}
+.row{display:flex;gap:10px;align-items:flex-end}.row>*{flex:1;min-width:0}.row .f0{flex:0 0 auto}.gap{gap:8px;flex-wrap:wrap}
+.it{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--br)}.it:last-child{border:0}
+.em{font-size:30px;width:54px;height:54px;border-radius:12px;background:var(--ac);display:grid;place-items:center;flex:0 0 auto;position:relative}
+.no{position:absolute;top:-6px;left:-6px;background:var(--pr);color:var(--prt);font-size:11px;font-weight:700;border-radius:8px;padding:0 6px;line-height:18px}
+.in{flex:1;min-width:0}.in b{display:block}.in small{color:var(--mu);display:block;font-size:13px}.pr{color:var(--pr);font-weight:700}
+.hero{text-align:center;padding:10px 0 2px}.hero .em{margin:0 auto 8px;width:72px;height:72px;font-size:42px}
+.inf{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px;color:var(--mu);margin:8px 0}
+.lk{font-size:13px;word-break:break-all;background:var(--ac);padding:8px 10px;border-radius:8px;color:var(--pr)}
+.sm{font-size:12px;color:var(--mu)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}.chip{flex:0 0 auto;border:1px solid var(--br);background:var(--card);color:var(--tx);padding:6px 14px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}.chip.on{background:var(--pr);color:var(--prt);border-color:var(--pr)}
+.tag{display:inline-block;font-size:11px;padding:0 8px;border-radius:8px;background:var(--ac);color:var(--pr);margin-left:6px}.tag.o{background:transparent;border:1px solid var(--rd);color:var(--rd)}
+.off{opacity:.55}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--br);background:var(--card);color:var(--tx);font-size:18px;cursor:pointer}.qty span{min-width:18px;text-align:center;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px;background:var(--card);border-top:1px solid var(--br);z-index:5}.bar .b{margin:auto;max-width:568px;display:flex;justify-content:space-between}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.md{background:var(--card);width:100%;max-width:600px;max-height:92%;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px 28px}
+.pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--br);border-radius:10px;padding:10px;font-size:13px;color:var(--mu);max-height:200px;overflow:auto}
+.tabs{display:flex;gap:6px;margin-bottom:8px}.tabs .chip{flex:1}
+.or{text-align:center;color:var(--mu);font-size:13px;margin:12px 0 0}
+</style>
+</head>
+<body>
+<div class="w"><div class="tb"><button id="so" style="display:none"></button><button id="lg"></button></div><div id="app"></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ====== 1. PASTE YOUR FIREBASE CONFIG HERE (Project settings > Your apps > Web app) ====== */
+const firebaseConfig={
+  apiKey:"AIzaSyDzRJ3_I9abblRs2XYOvR7BEOLlvc44eh8",
+  authDomain:"catlog-cd6cf.firebaseapp.com",
+  projectId:"catlog-cd6cf",
+  storageBucket:"catlog-cd6cf.firebasestorage.app",
+  messagingSenderId:"639623565898",
+  appId:"1:639623565898:web:d41adae02e518b151e8cb3"
+};
+/* ============================================================================================ */
+
+const $=s=>document.querySelector(s),app=$('#app');
+let lang=(()=>{try{return localStorage.getItem('catalog:lang')||'si'}catch(e){return 'si'}})();
+const t=(si,en)=>lang==='en'?en:si;
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FREE=10;let user=null,ready=false;
+const slugOk=s=>/^[a-z0-9-]{3,30}$/.test(s);
+const pad=n=>String(n).padStart(3,'0');
+const money=n=>t('රු. ','Rs. ')+Number(n).toLocaleString('en-US');
+const clone=o=>JSON.parse(JSON.stringify(o));
+function toast(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:99;max-width:90%';document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
+function modal(html,mount){const o=document.createElement('div');o.className='ov';o.innerHTML='<div class="md">'+html+'</div>';o.addEventListener('click',e=>{if(e.target===o)o.remove()});document.body.appendChild(o);mount&&mount(o);return o}
+const link=slug=>location.href.split('#')[0]+'#'+slug;
+function norm(s){s.items=s.items||[];let m=Math.max(0,...s.items.map(i=>+i.no||0))+1;
+  s.items.forEach(i=>{if(!i.no)i.no=m++;if(i.avail===undefined)i.avail=true;i.desc=i.desc||'';i.cat=i.cat||''});
+  s.nextNo=Math.max(+s.nextNo||1,m);return s}
+
+if(firebaseConfig.apiKey==='YOUR_API_KEY'){
+  app.innerHTML='<div class="c"><h2>Firebase config අවශ්‍යයි</h2><p>index.html එකේ උඩ තියෙන <b>firebaseConfig</b> එකට ඔයාගේ Firebase web app විස්තර paste කරන්න.</p></div>';
+  throw new Error('Firebase config missing');
+}
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),fs=firebase.firestore(),shops=fs.collection('shops');
+async function loadShop(slug){const d=await shops.doc(slug).get();return d.exists?norm(d.data()):null}
+async function myShop(){const q=await shops.where('owner','==',user.uid).limit(1).get();return q.empty?null:norm(q.docs[0].data())}
+async function save(s){try{await shops.doc(s.slug).set(clone(s));return true}catch(e){toast(t('සුරකින්න බැරි වුණා: ','Could not save: ')+(e.code||e.message));return false}}
+
+$('#lg').onclick=()=>{lang=lang==='si'?'en':'si';try{localStorage.setItem('catalog:lang',lang)}catch(e){}document.querySelectorAll('.ov').forEach(o=>o.remove());route()};
+$('#so').onclick=()=>auth.signOut();
+auth.onAuthStateChanged(u=>{user=u;ready=true;route()});
+
+/* ===== Public catalog ===== */
+async function showShop(slug){
+  app.innerHTML='<p style="text-align:center;margin-top:60px">'+t('පූරණය වෙමින්…','Loading…')+'</p>';
+  let s=null;try{s=await loadShop(slug)}catch(e){}
+  if(!s){app.innerHTML=`<div class="c"><h2>${t('කැටලොග් එක හමු වුණේ නැහැ','Catalog not found')}</h2><p>${t('Link එක නිවැරදිදැයි බලන්න.','Please check the link.')}</p><a class="b" href="#">${t('මුල් පිටුවට','Home')}</a></div>`;return}
+  const cart={};let cat='',q='';
+  const cats=[...new Set(s.items.map(i=>i.cat).filter(Boolean))];
+  app.innerHTML=`<div class="hero"><div class="em">${esc(s.emoji||'🛍️')}</div><h1>${esc(s.name)}</h1>${s.tagline?`<p>${esc(s.tagline)}</p>`:''}
+  <div class="inf">${s.location?`<span>📍 ${esc(s.location)}</span>`:''}${s.hours?`<span>🕘 ${esc(s.hours)}</span>`:''}${s.delivery?`<span>🚚 ${esc(s.delivery)}</span>`:''}</div></div>
+  <input id="q" placeholder="${t('🔍 භාණ්ඩ සොයන්න (නම හෝ අංකය)','🔍 Search items (name or number)')}">
+  ${cats.length?`<div class="chips" id="ch"><button class="chip on" data-c="">${t('සියල්ල','All')}</button>${cats.map(c=>`<button class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}
+  <div class="c" id="list"></div><div id="bar"></div>`;
+  const cnt=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+  const tot=()=>Object.entries(cart).reduce((a,[n,k])=>a+s.items.find(i=>i.no==n).price*k,0);
+  function bar(){$('#bar').innerHTML=cnt()?`<div class="bar"><button class="b w100" id="ck"><span>🛒 ${t('කරත්තය','Cart')} (${cnt()})</span><span>${money(tot())}</span></button></div>`:'';if(cnt())$('#ck').onclick=checkout}
+  function draw(){
+    const k=q.toLowerCase();
+    const L=s.items.filter(i=>(!cat||i.cat===cat)&&(!k||i.name.toLowerCase().includes(k)||pad(i.no).includes(k.replace('#',''))));
+    $('#list').innerHTML=L.length?L.map(i=>`<div class="it ${i.avail?'':'off'}"><div class="em"><span class="no">#${pad(i.no)}</span>${esc(i.emoji)}</div><div class="in"><b>${esc(i.name)}${i.avail?'':`<span class="tag o">${t('අහවරයි','Sold out')}</span>`}</b>${i.desc?`<small>${esc(i.desc)}</small>`:''}<span class="pr">${money(i.price)}</span></div>
+    ${i.avail?`<div class="qty"><button data-m="${i.no}">−</button><span>${cart[i.no]||0}</span><button data-p="${i.no}">+</button></div>`:''}</div>`).join(''):`<p>${t('භාණ්ඩ හමු වුණේ නැහැ.','No items found.')}</p>`;
+    $('#list').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{cart[b.dataset.p]=(cart[b.dataset.p]||0)+1;draw();bar()});
+    $('#list').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const n=b.dataset.m;if(cart[n]>1)cart[n]--;else delete cart[n];draw();bar()});
+  }
+  $('#q').oninput=e=>{q=e.target.value.trim();draw()};
+  $('#ch')?.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;$('#ch').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));draw()});
+  draw();bar();
+  const oid='ORD-'+Date.now().toString().slice(-6);
+  function checkout(){
+    const rows=Object.entries(cart).map(([n,k])=>({i:s.items.find(x=>x.no==n),k}));
+    modal(`<h2>${t('ඔයාගේ Order එක','Your order')}</h2>${rows.map(r=>`<div class="row" style="padding:4px 0;align-items:center"><span>#${pad(r.i.no)} ${esc(r.i.name)} × ${r.k}</span><b style="flex:0 0 auto">${money(r.i.price*r.k)}</b></div>`).join('')}
+    <div class="row" style="border-top:1px solid var(--br);margin-top:6px;padding-top:8px;align-items:center"><b>${t('මුළු ගණන','Total')}</b><b class="pr" style="flex:0 0 auto">${money(tot())}</b></div>
+    <label>${t('ඔයාගේ නම *','Your name *')}</label><input id="cn" autocomplete="name">
+    <label>${t('දුරකථන අංකය','Phone number')}</label><input id="cp" inputmode="tel" autocomplete="tel">
+    <label>${t('ලිපිනය (Delivery සඳහා)','Address (for delivery)')}</label><textarea id="ca"></textarea>
+    <label>${t('විශේෂ සටහන','Special note')}</label><input id="cx">
+    <label>${t('WhatsApp message එක','WhatsApp message')}</label><div class="pre" id="pv"></div>
+    <a class="b w100" id="send" target="_blank" rel="noopener">${t('WhatsApp එකෙන් Order කරන්න','Order via WhatsApp')}</a>`,o=>{
+      const upd=()=>{const msg=`🛍️ *${t('නව Order','New Order')}* (${oid})\n${t('කඩය','Shop')}: ${s.name}\n\n${rows.map(r=>`• [#${pad(r.i.no)}] ${r.i.name} × ${r.k} = ${money(r.i.price*r.k)}`).join('\n')}\n\n*${t('මුළු ගණන','Total')}: ${money(tot())}*\n\n👤 ${t('නම','Name')}: ${$('#cn').value.trim()||'-'}\n📞 ${t('දුරකථන','Phone')}: ${$('#cp').value.trim()||'-'}\n📍 ${t('ලිපිනය','Address')}: ${$('#ca').value.trim()||'-'}\n📝 ${t('සටහන','Note')}: ${$('#cx').value.trim()||'-'}\n\n${t('මෙය තහවුරු කරන්න. ස්තූතියි! 🙏','Please confirm this order. Thank you! 🙏')}`;
+        $('#pv').textContent=msg;$('#send').href='https://wa.me/'+s.phone+'?text='+encodeURIComponent(msg)};
+      o.querySelectorAll('input,textarea').forEach(e=>e.oninput=upd);upd();
+      $('#send').addEventListener('click',e=>{if(!$('#cn').value.trim()){e.preventDefault();toast(t('ඔයාගේ නම දාන්න','Please enter your name'))}});
+    });
+  }
+}
+
+/* ===== Login / Sign up ===== */
+function authErr(e){const m={'auth/invalid-credential':['ඊමේල් හෝ මුරපදය වැරදියි','Wrong email or password'],'auth/invalid-email':['ඊමේල් එක වැරදියි','Invalid email'],'auth/email-already-in-use':['මේ ඊමේල් එකෙන් ගිණුමක් කලින් තියෙනවා','This email is already registered'],'auth/weak-password':['මුරපදය අකුරු 6කට වඩා දිග විය යුතුයි','Password must be at least 6 characters'],'auth/popup-closed-by-user':['Google login එක වසා දැමුවා','Google sign-in was closed'],'auth/too-many-requests':['උත්සාහ වැඩියි, පසුව උත්සාහ කරන්න','Too many attempts, try later']}[e.code];toast(m?t(m[0],m[1]):(e.code||e.message))}
+function authScreen(){
+  let mode='in';
+  const draw=()=>{app.innerHTML=`<h1>🛍️ ${t('කැටලොග්','Catalog')}</h1><p>${t('Facebook/Instagram වල විකුණන ඔයාට, භාණ්ඩ ලස්සනට පෙන්වා WhatsApp එකෙන් Order ගන්න පුළුවන් link එකක්.','A simple link for Facebook/Instagram sellers to show products neatly and take orders on WhatsApp.')}</p>
+  <div class="c"><div class="tabs"><button class="chip ${mode==='in'?'on':''}" data-m="in">${t('ඇතුල් වෙන්න','Sign in')}</button><button class="chip ${mode==='up'?'on':''}" data-m="up">${t('ගිණුමක් හදන්න','Sign up')}</button></div>
+  <label>${t('ඊමේල්','Email')}</label><input id="em" type="email" autocomplete="email">
+  <label>${t('මුරපදය','Password')}</label><input id="pw" type="password" autocomplete="${mode==='in'?'current-password':'new-password'}">
+  <button class="b w100" id="ok">${mode==='in'?t('ඇතුල් වෙන්න','Sign in'):t('ගිණුම හදන්න','Create account')}</button>
+  <div class="or">${t('හෝ','or')}</div>
+  <button class="b w100 go" id="gg">🔐 ${t('Google එකෙන් ඉදිරියට','Continue with Google')}</button>
+  ${mode==='in'?`<p class="sm" style="margin-top:12px;text-align:center"><a href="#" id="fp" style="color:var(--pr)">${t('මුරපදය අමතකද?','Forgot password?')}</a></p>`:''}</div>`;
+    app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;draw()});
+    $('#ok').onclick=()=>{const e=$('#em').value.trim(),p=$('#pw').value;if(!e||!p){toast(t('ඊමේල් සහ මුරපදය දාන්න','Enter email and password'));return}
+      (mode==='in'?auth.signInWithEmailAndPassword(e,p):auth.createUserWithEmailAndPassword(e,p)).catch(authErr)};
+    $('#gg').onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(authErr);
+    $('#fp')?.addEventListener('click',ev=>{ev.preventDefault();const e=$('#em').value.trim();if(!e){toast(t('මුලින් ඊමේල් එක දාන්න','Enter your email first'));return}
+      auth.sendPasswordResetEmail(e).then(()=>toast(t('මුරපද reset link එක ඊමේල් එකට යැව්වා','Password reset email sent')),authErr)});
+  };draw();
+}
+
+/* ===== Seller side ===== */
+function createShop(){
+  app.innerHTML=`<h1>${t('ඔයාගේ කඩේ හදන්න','Create your shop')}</h1><div class="c">
+  <label>${t('කඩේ නම','Shop name')}</label><input id="n">
+  <label>${t('Link නම (a-z, 0-9, -)','Link name (a-z, 0-9, -)')}</label><input id="s" placeholder="kamala-cakes">
+  <label>${t('WhatsApp අංකය (රටේ කේතය සමඟ, උදා: 94771234567)','WhatsApp number (with country code, e.g. 94771234567)')}</label><input id="p" inputmode="numeric">
+  <button class="b w100" id="go">${t('කඩේ හදන්න','Create shop')}</button></div>`;
+  $('#go').onclick=async()=>{
+    const slug=$('#s').value.trim().toLowerCase(),name=$('#n').value.trim(),phone=$('#p').value.replace(/\D/g,'');
+    if(!slugOk(slug)){toast(t('Link නම අකුරු 3-30ක්, a-z 0-9 - පමණි','Link name: 3-30 characters, a-z 0-9 - only'));return}
+    if(!name||phone.length<10){toast(t('නම සහ WhatsApp අංකය අවශ්‍යයි','Shop name and WhatsApp number are required'));return}
+    try{if((await shops.doc(slug).get()).exists){toast(t('මේ නම වෙනත් කෙනෙක් ගන්නා ලදි','This name is taken'));return}}catch(e){}
+    const s=norm({slug,name,phone,emoji:'🛍️',items:[],owner:user.uid});
+    if(await save(s))dash(s);
+  };
+}
+function shopForm(s){
+  modal(`<h2>${t('කඩේ විස්තර edit කරන්න','Edit shop details')}</h2>
+  <div class="row"><div class="f0" style="width:80px"><label>Emoji</label><input id="fe" value="${esc(s.emoji)}" maxlength="4"></div><div><label>${t('කඩේ නම','Shop name')}</label><input id="fn" value="${esc(s.name)}"></div></div>
+  <label>${t('WhatsApp අංකය (94…)','WhatsApp number (94…)')}</label><input id="fp" inputmode="numeric" value="${esc(s.phone)}">
+  <label>${t('කෙටි විස්තරය','Tagline')}</label><input id="ft" value="${esc(s.tagline)}">
+  <label>${t('ස්ථානය','Location')}</label><input id="fl" value="${esc(s.location)}">
+  <label>${t('විවෘත වේලාව','Opening hours')}</label><input id="fh" value="${esc(s.hours)}">
+  <label>${t('Delivery තොරතුරු','Delivery info')}</label><input id="fd" value="${esc(s.delivery)}">
+  <button class="b w100" id="sv">${t('සුරකින්න','Save')}</button>`,o=>{
+    $('#sv').onclick=async()=>{const ph=$('#fp').value.replace(/\D/g,''),nm=$('#fn').value.trim();
+      if(!nm||ph.length<10){toast(t('නම සහ නිවැරදි WhatsApp අංකය අවශ්‍යයි','Valid name and WhatsApp number required'));return}
+      Object.assign(s,{name:nm,phone:ph,emoji:$('#fe').value.trim()||'🛍️',tagline:$('#ft').value.trim(),location:$('#fl').value.trim(),hours:$('#fh').value.trim(),delivery:$('#fd').value.trim()});
+      if(await save(s)){o.remove();dash(s)}}});
+}
+function itemForm(s,idx){
+  const it=idx>=0?s.items[idx]:{emoji:'🍰',name:'',price:'',desc:'',cat:'',avail:true};
+  modal(`<h2>${idx>=0?'#'+pad(it.no)+' '+t('edit කරන්න','edit'):t('නව භාණ්ඩයක්','New item')+' (#'+pad(s.nextNo)+')'}</h2>
+  <div class="row"><div class="f0" style="width:80px"><label>Emoji</label><input id="ie" value="${esc(it.emoji)}" maxlength="4"></div><div><label>${t('නම','Name')}</label><input id="in" value="${esc(it.name)}"></div></div>
+  <div class="row"><div><label>${t('මිල (රු.)','Price (Rs.)')}</label><input id="ip" inputmode="decimal" value="${esc(it.price)}"></div><div><label>${t('වර්ගය','Category')}</label><input id="ic" value="${esc(it.cat)}"></div></div>
+  <label>${t('විස්තරය','Description')}</label><input id="id" value="${esc(it.desc)}">
+  <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="ia" style="width:auto" ${it.avail?'checked':''}> ${t('තොගයේ තියෙනවා','In stock')}</label>
+  <button class="b w100" id="sv">${t('සුරකින්න','Save')}</button>`,o=>{
+    $('#sv').onclick=async()=>{const name=$('#in').value.trim(),price=parseFloat($('#ip').value);
+      if(!name||!(price>=0)){toast(t('නම සහ මිල දාන්න','Enter name and price'));return}
+      const d={name,price,emoji:$('#ie').value.trim()||'📦',cat:$('#ic').value.trim(),desc:$('#id').value.trim(),avail:$('#ia').checked};
+      if(idx>=0)Object.assign(s.items[idx],d);
+      else{if(s.items.length>=FREE){toast(t('නොමිලේ plan එකේ භාණ්ඩ '+FREE+'ක් දක්වා','Free plan allows up to '+FREE+' items'));return}
+        s.items.push({no:s.nextNo++,...d})}
+      if(await save(s)){o.remove();dash(s)}}});
+}
+function dash(s){
+  const l=link(s.slug);
+  app.innerHTML=`<div class="row" style="align-items:center"><div><h1>${esc(s.emoji)} ${esc(s.name)}</h1><p class="sm">${esc(user.email||'')}</p></div><button class="b g s f0" id="es">${t('කඩේ edit','Edit shop')}</button></div>
+  <div class="c"><h2>${t('ඔයාගේ catalog link','Your catalog link')}</h2><div class="lk">${esc(l)}</div>
+  <div class="row gap"><button class="b g" id="cp">Copy</button><a class="b" href="#${esc(s.slug)}">${t('ගනුදෙනුකරුට පෙනෙන විදිය','Customer view')}</a></div></div>
+  <div class="c"><div class="row" style="align-items:center"><h2 style="margin:0">${t('භාණ්ඩ','Items')} (${s.items.length}/${FREE})</h2><button class="b s f0" id="add" style="margin:0">${t('+ අලුත්','+ New')}</button></div><div id="l"></div></div>`;
+  $('#l').innerHTML=s.items.length?s.items.map((it,i)=>`<div class="it ${it.avail?'':'off'}"><div class="em"><span class="no">#${pad(it.no)}</span>${esc(it.emoji)}</div><div class="in"><b>${esc(it.name)}${it.cat?`<span class="tag">${esc(it.cat)}</span>`:''}${it.avail?'':`<span class="tag o">${t('අහවරයි','Sold out')}</span>`}</b><span class="pr">${money(it.price)}</span></div>
+  <div style="display:flex;flex-direction:column;gap:6px"><button class="b g s" data-e="${i}">Edit</button><button class="b d s" data-d="${i}">${t('මකන්න','Delete')}</button></div></div>`).join(''):`<p style="margin-top:10px">${t('තවම භාණ්ඩ නැහැ. "+ අලුත්" එබුවම එකතු කරන්න.','No items yet. Tap "+ New" to add one.')}</p>`;
+  $('#l').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>itemForm(s,+b.dataset.e));
+  $('#l').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const ix=+b.dataset.d,it=s.items[ix];
+    modal(`<h2>#${pad(it.no)} ${esc(it.name)} ${t('මකන්නද?','– delete?')}</h2><button class="b d w100" id="y">${t('ඔව්, මකන්න','Yes, delete')}</button><button class="b g w100" id="n">${t('එපා','Cancel')}</button>`,o=>{
+      $('#n').onclick=()=>o.remove();$('#y').onclick=async()=>{s.items.splice(ix,1);if(await save(s)){o.remove();dash(s)}}})});
+  $('#add').onclick=()=>itemForm(s,-1);$('#es').onclick=()=>shopForm(s);
+  $('#cp').onclick=()=>{navigator.clipboard?.writeText(l).then(()=>toast(t('Copy කළා','Copied')),()=>toast(t('Link එක අතින් copy කරන්න','Please copy the link manually')))};
+}
+async function route(){
+  if(!ready)return;
+  $('#lg').textContent=lang==='si'?'English':'සිංහල';document.documentElement.lang=lang;
+  $('#so').style.display=user?'':'none';$('#so').textContent=t('පිටවෙන්න','Sign out');
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h)return showShop(h);
+  if(!user)return authScreen();
+  app.innerHTML='<p style="text-align:center;margin-top:60px">'+t('පූරණය වෙමින්…','Loading…')+'</p>';
+  try{const s=await myShop();s?dash(s):createShop()}catch(e){app.innerHTML='<div class="c"><h2>Error</h2><p>'+esc(e.code||e.message)+'</p></div>'}
+}
+window.addEventListener('hashchange',route);
+</script>
+</body>
+</html>
